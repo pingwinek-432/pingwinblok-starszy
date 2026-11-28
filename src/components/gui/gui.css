@@ -5,10 +5,9 @@
 .page-wrapper {
     height: 100%;
 }
-
 .body-wrapper {
     height: calc(100% - $menu-bar-height);
-    background-color: $ui-primary;
+    background-color: #1e1e2e;
 }
 
 .body-wrapper * {

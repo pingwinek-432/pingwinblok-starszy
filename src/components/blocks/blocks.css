@@ -38,7 +38,9 @@
 
 .blocks :global(.blocklyMainBackground) {
     stroke: none;
+    fill: #242435 !important;
 }
+
 
 .blocks :global(.blocklyToolboxDiv) {
     border-right: 1px solid $ui-black-transparent;
