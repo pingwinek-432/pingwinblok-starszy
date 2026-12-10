@@ -40,6 +40,7 @@ class PingwinAI extends React.Component {
         };
         this.pollTimer = null;
         this.snapshotTimer = null;
+        this.lastSnapshotPayload = null;
         this.pollBusy = false;
         this.snapshotBusy = false;
     }
@@ -144,9 +145,11 @@ class PingwinAI extends React.Component {
     makeSnapshot () {
         const runtime = this.props.vm.runtime;
         const targets = (runtime.targets || []).filter(target => target.isStage || target.isOriginal);
-        const snapshotTargets = targets.slice(0, 30).map(target => {
+        let remainingBlocks = 1500;
+        const snapshotTargets = targets.slice(0, 20).map(target => {
             const blockStore = target.blocks && target.blocks._blocks ? target.blocks._blocks : {};
-            const blockIds = Object.keys(blockStore).slice(0, 300);
+            const blockIds = Object.keys(blockStore).slice(0, Math.min(300, remainingBlocks));
+            remainingBlocks -= blockIds.length;
             const blocks = blockIds.map(id => {
                 const block = blockStore[id] || {};
                 return {
@@ -205,10 +208,9 @@ class PingwinAI extends React.Component {
         return {
             editor: 'PingwinBlok',
             projectName: runtime.projectName || 'Mój projekt',
-            capturedAt: new Date().toISOString(),
             editingTargetId,
             targets: snapshotTargets,
-            limits: {targets: 30, blocksPerTarget: 300}
+            limits: {targets: 20, totalBlocks: 1500, blocksPerTarget: 300}
         };
     }
 
@@ -216,11 +218,15 @@ class PingwinAI extends React.Component {
         if (this.snapshotBusy || this.state.status !== 'approved') return;
         this.snapshotBusy = true;
         try {
+            const snapshot = this.makeSnapshot();
+            const payload = JSON.stringify(snapshot);
+            if (payload === this.lastSnapshotPayload) return;
             await this.post('project-snapshot', {
                 pairingId: this.state.pairingId,
                 browserSecret: this.state.browserSecret,
-                snapshot: this.makeSnapshot()
+                snapshot
             });
+            this.lastSnapshotPayload = payload;
             this.setState({error: ''});
         } catch (error) {
             this.setState({error: 'Migawka: ' + error.message});
@@ -253,6 +259,7 @@ class PingwinAI extends React.Component {
 
     async disconnect () {
         this.stopTimers();
+        this.lastSnapshotPayload = null;
         try {
             if (this.state.pairingId && this.state.browserSecret) {
                 await this.post('pairing-revoke', {
