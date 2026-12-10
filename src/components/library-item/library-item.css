@@ -203,3 +203,34 @@
 [dir="rtl"] .coming-soon-text {
     transform: translate(calc(-2 * $space), calc(2 * $space));
 }
+
+/* PingwinBlok 3.0 – library cards */
+.library-item {
+    color: #f1f1f7;
+    background: #29293d;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 0.9rem;
+    box-shadow: 0 0.25rem 0.8rem rgba(0, 0, 0, 0.16);
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.library-item:hover {
+    background: #33334b;
+    border: 1px solid #ff8060;
+    transform: translateY(-2px);
+}
+
+.library-item-name {
+    color: #f1f1f7;
+    font-weight: 600;
+}
+
+.library-item-inset-image-container {
+    border-color: #29293d;
+}
+
+.featured-text,
+.featured-extension-metadata {
+    color: #f1f1f7;
+}
+
