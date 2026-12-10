@@ -25,6 +25,11 @@ class BackdropLibrary extends React.Component {
         ]);
     }
     handleItemSelect (item) {
+        if (!item) {
+            console.error('PingwinBlok: wybrane tło nie istnieje w bibliotece.');
+            window.alert('Nie udało się wybrać tła. Spróbuj ponownie.');
+            return;
+        }
         const vmBackdrop = {
             name: item.name,
             rotationCenterX: item.rotationCenterX,
@@ -33,7 +38,13 @@ class BackdropLibrary extends React.Component {
             skinId: null
         };
         // Do not switch to stage, just add the backdrop
-        this.props.vm.addBackdrop(item.md5ext, vmBackdrop);
+        Promise.resolve(this.props.vm.addBackdrop(item.md5ext, vmBackdrop)).catch(error => {
+            console.error('PingwinBlok: nie udało się dodać tła z biblioteki:', error);
+            window.alert(
+                'Nie udało się dodać tła „' + item.name +
+                '”. Szczegóły błędu są w konsoli przeglądarki (F12).'
+            );
+        });
     }
     render () {
         return (
