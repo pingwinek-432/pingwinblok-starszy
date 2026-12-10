@@ -86,3 +86,45 @@
     align-items: center;
     justify-content: center;
 }
+
+/* PingwinBlok 3.0 – modern library picker */
+.library-scroll-grid {
+    background: #1b1b2b;
+    padding: 1rem;
+    gap: 0.25rem;
+}
+
+.library-category-title {
+    color: #f3f3fa;
+    font-size: 1.35rem;
+    padding: 0.65rem 0.75rem;
+}
+
+.library-category-items {
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem 1.25rem;
+}
+
+.filter-bar {
+    background: #202033;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.75rem 1rem;
+    height: auto;
+    min-height: calc($library-filter-bar-height + 1.5rem);
+}
+
+.tag-wrapper {
+    height: auto;
+    min-height: $library-filter-bar-height;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.filter-bar-item {
+    margin-right: 0.25rem;
+}
+
+.spinner-wrapper {
+    background: #1b1b2b;
+}
+
