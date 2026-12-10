@@ -125,3 +125,38 @@
     background: black;
     filter: opacity(15%) brightness(0%);
 }
+
+/* PingwinBlok 3.0 – neon sprite panel */
+:global(.neon-theme) .sprite-selector {
+    background: linear-gradient(160deg, #1b1b32 0%, #151526 100%);
+    border-color: rgba(0, 229, 255, 0.3);
+    border-radius: 0.85rem 0.85rem 0 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+:global(.neon-theme) .scroll-wrapper {
+    scrollbar-color: #55557e #151526;
+    scrollbar-width: thin;
+}
+
+:global(.neon-theme) .scroll-wrapper-dragging {
+    background: rgba(0, 229, 255, 0.1);
+}
+
+:global(.neon-theme) .items-wrapper {
+    background: transparent;
+}
+
+:global(.neon-theme) .add-button {
+    filter: drop-shadow(0 0 9px rgba(0, 229, 255, 0.28));
+}
+
+:global(.neon-theme) .raised {
+    background: rgba(0, 229, 255, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.6);
+}
+
+:global(.neon-theme) .placeholder > .sprite {
+    filter: opacity(20%) brightness(0.5);
+}
+
