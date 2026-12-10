@@ -164,7 +164,7 @@ const GUIComponent = props => {
             </StageWrapper>
         ) : (
             <Box
-                className={styles.pageWrapper}
+                className={classNames(styles.pageWrapper, {[styles.neonTheme]: theme === 'neon'})}
                 dir={isRtl ? 'rtl' : 'ltr'}
                 {...componentProps}
             >
