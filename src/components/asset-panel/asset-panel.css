@@ -48,3 +48,13 @@
     border-color: rgba(255, 255, 255, 0.08);
 }
 
+:global(.neon-theme) .wrapper {
+    background: #17172b;
+    border-color: rgba(0, 229, 255, 0.22);
+}
+
+:global(.neon-theme) .detail-area {
+    background: #19192e;
+    border-color: rgba(0, 229, 255, 0.16);
+}
+
