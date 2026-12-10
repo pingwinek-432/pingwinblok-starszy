@@ -185,3 +185,80 @@
 .footer-length {
     text-align: center;
 }
+
+/* PingwinBlok 3.0 – neon variable monitors and lists */
+:global(.neon-theme) .monitor-container {
+    background: #20203b;
+    color: #ffffff;
+    border: 1px solid rgba(0, 229, 255, 0.55);
+    border-radius: 0.65rem;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.12), 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+:global(.neon-theme) .monitor-container:hover {
+    border-color: #ff4fd8;
+    box-shadow: 0 0 14px rgba(255, 79, 216, 0.2);
+}
+
+:global(.neon-theme) .label,
+:global(.neon-theme) .list-index,
+:global(.neon-theme) .footer-length {
+    color: #f3f0ff;
+}
+
+:global(.neon-theme) .value,
+:global(.neon-theme) .large-value {
+    background: #292945;
+    color: #ffffff;
+    border: 1px solid rgba(182, 92, 255, 0.55);
+    border-radius: 0.45rem;
+}
+
+:global(.neon-theme) .list-header,
+:global(.neon-theme) .list-footer {
+    background: #292945;
+    color: #00e5ff;
+    border-color: rgba(0, 229, 255, 0.3);
+}
+
+:global(.neon-theme) .list-body {
+    background: #20203b;
+    color: #f3f0ff;
+}
+
+:global(.neon-theme) .list-row:nth-child(even) {
+    background: rgba(0, 229, 255, 0.06);
+}
+
+:global(.neon-theme) .list-value {
+    background: #292945;
+    color: #ffffff;
+    border-color: rgba(182, 92, 255, 0.4);
+}
+
+:global(.neon-theme) .input-wrapper {
+    background: #292945;
+    color: #ffffff;
+}
+
+:global(.neon-theme) .list-input {
+    color: #ffffff;
+}
+
+:global(.neon-theme) .list-input::placeholder {
+    color: #aaa8c7;
+}
+
+:global(.neon-theme) .remove-button,
+:global(.neon-theme) .add-button {
+    color: #00e5ff;
+}
+
+:global(.neon-theme) .resize-handle {
+    color: #ff4fd8;
+}
+
+:global(.neon-theme) .slider {
+    accent-color: #00e5ff;
+}
+
