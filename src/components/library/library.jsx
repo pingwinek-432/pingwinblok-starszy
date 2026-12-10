@@ -94,28 +94,22 @@ class LibraryComponent extends React.Component {
             return;
         }
 
-        // Keep the library mounted until the VM confirms that the sprite was added.
-        // This also keeps an asset-loading error visible instead of silently closing it.
-        let result;
+        // Start adding the selected item, then close the library immediately.
+        // Asset loading may take a while, so the modal must not wait for its Promise.
         try {
-            result = this.props.onItemSelected ?
+            const result = this.props.onItemSelected ?
                 this.props.onItemSelected(selectedItem) :
                 null;
+            if (result && typeof result.catch === 'function') {
+                result.catch(error => {
+                    console.error('PingwinBlok: dodawanie zasobu nie powiodło się:', error);
+                });
+            }
         } catch (error) {
             console.error('PingwinBlok: błąd podczas wybierania zasobu:', error);
             window.alert('Nie udało się rozpocząć dodawania duszka: ' + error.message);
-            return;
         }
-
-        if (result && typeof result.then === 'function') {
-            result.then(() => {
-                this.handleClose();
-            }).catch(error => {
-                console.error('PingwinBlok: dodawanie duszka nie powiodło się:', error);
-            });
-        } else {
-            this.handleClose();
-        }
+        this.handleClose();
     }
     handleClose () {
         this.props.onRequestClose();
