@@ -90,3 +90,71 @@
 .cloud-option-text {
     opacity: .5;
 }
+
+/* PingwinBlok 3.0 – neon variable/list prompt */
+:global(.neon-theme) .body {
+    background: #19192e;
+    color: #f3f0ff;
+}
+
+:global(.neon-theme) .label {
+    color: #f3f0ff;
+}
+
+:global(.neon-theme) .variable-name-text-input {
+    background: #292945;
+    color: #ffffff;
+    border: 1px solid rgba(0, 229, 255, 0.65);
+    border-radius: 0.55rem;
+    outline: none;
+    caret-color: #00e5ff;
+}
+
+:global(.neon-theme) .variable-name-text-input:focus {
+    border-color: #ff4fd8;
+    box-shadow: 0 0 0 3px rgba(255, 79, 216, 0.17), 0 0 12px rgba(0, 229, 255, 0.12);
+}
+
+:global(.neon-theme) .variable-name-text-input::placeholder {
+    color: #aaa8c7;
+}
+
+:global(.neon-theme) .options-row,
+:global(.neon-theme) .info-message {
+    color: #e8e5f5;
+}
+
+:global(.neon-theme) .body input[type="checkbox"],
+:global(.neon-theme) .body input[type="radio"] {
+    accent-color: #00e5ff;
+}
+
+:global(.neon-theme) .cloud-option {
+    border-top-color: rgba(0, 229, 255, 0.22);
+    color: #e8e5f5;
+}
+
+:global(.neon-theme) .button-row button {
+    background: #292945;
+    color: #f3f0ff;
+    border: 1px solid rgba(0, 229, 255, 0.28);
+    border-radius: 0.5rem;
+}
+
+:global(.neon-theme) .button-row button:hover {
+    background: #38385a;
+    border-color: #00e5ff;
+}
+
+:global(.neon-theme) .button-row button.ok-button {
+    background: #a947e8;
+    color: #ffffff;
+    border: 1px solid #c05cff;
+    box-shadow: 0 0 12px rgba(192, 92, 255, 0.2);
+}
+
+:global(.neon-theme) .button-row button.ok-button:hover {
+    background: #bd5cff;
+    border-color: #00e5ff;
+}
+
