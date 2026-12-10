@@ -33,14 +33,15 @@ class SpriteLibrary extends React.PureComponent {
         }
         // Randomize position of library sprite
         randomizeSpritePosition(item);
-        this.props.vm.addSprite(JSON.stringify(item)).then(() => {
+        return this.props.vm.addSprite(JSON.stringify(item)).then(() => {
             this.props.onActivateBlocksTab();
         }).catch(error => {
             console.error('PingwinBlok: nie udało się dodać duszka z biblioteki:', error);
             window.alert(
-                'Nie udało się dodać duszka „' + item.name +
-                '”. Szczegóły błędu są w konsoli przeglądarki (F12).'
+                'Nie udało się dodać duszka „' + item.name + '”. ' +
+                (error && error.message ? error.message : 'Nieznany błąd.')
             );
+            throw error;
         });
     }
     render () {
