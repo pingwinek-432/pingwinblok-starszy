@@ -65,6 +65,7 @@ class Prompt extends React.Component {
                 showCloudOption={this.props.showCloudOption}
                 showVariableOptions={this.props.showVariableOptions}
                 title={this.props.title}
+                theme={this.props.theme}
                 onCancel={this.handleCancel}
                 onChange={this.handleChange}
                 onCloudVarOptionChange={this.handleCloudVariableOptionChange}
@@ -87,6 +88,7 @@ Prompt.propTypes = {
     showCloudOption: PropTypes.bool.isRequired,
     showVariableOptions: PropTypes.bool.isRequired,
     title: PropTypes.string.isRequired,
+    theme: PropTypes.string,
     vm: PropTypes.instanceOf(VM)
 };
 
