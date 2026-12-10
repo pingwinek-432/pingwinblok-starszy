@@ -83,3 +83,35 @@ $fade-out-distance: 100px;
     background: white;
     filter: opacity(15%) brightness(0%);
 }
+
+/* PingwinBlok 3.0 – asset list */
+.wrapper {
+    background: #191927;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.new-buttons {
+    background: linear-gradient(to bottom, rgba(25, 25, 39, 0), #191927 45%);
+    color: #ff9a7f;
+}
+
+.new-buttons:before {
+    background: linear-gradient(rgba(25, 25, 39, 0), #191927);
+}
+
+.list-area {
+    padding-top: 0.35rem;
+    scrollbar-color: #55556e #191927;
+    scrollbar-width: thin;
+}
+
+.list-item {
+    border-radius: 0.8rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.list-item.placeholder {
+    background: #ff8060;
+    filter: opacity(20%);
+}
+
