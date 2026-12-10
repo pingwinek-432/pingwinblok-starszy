@@ -184,3 +184,9 @@ $sides: 20rem;
     color: #f5f5fb;
 }
 
+/* PingwinBlok 3.0 – readable dim backdrop for dialogs */
+.modal-overlay {
+    background-color: rgba(8, 8, 20, 0.76);
+    backdrop-filter: blur(3px);
+}
+
