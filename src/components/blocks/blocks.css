@@ -99,3 +99,48 @@
     min-width: auto;
     min-height: auto;
 }
+
+/* PingwinBlok 3.0 – nowoczesna paleta kategorii i bloków */
+.blocks :global(.blocklyToolboxDiv) {
+    background: #191927 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 0.35rem;
+}
+
+.blocks :global(.scratchCategoryMenuItem) {
+    border-radius: 0.65rem;
+    margin: 0.18rem 0.35rem;
+    transition: background-color 0.16s ease, filter 0.16s ease;
+}
+
+.blocks :global(.scratchCategoryMenuItem:hover) {
+    filter: brightness(1.16);
+}
+
+.blocks :global(.scratchCategoryMenuItemLabel) {
+    color: #f1f1f7;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.blocks :global(.blocklyFlyout) {
+    background: #202031;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.blocks :global(.blocklyFlyoutBackground) {
+    fill: #202031 !important;
+    fill-opacity: 1 !important;
+    stroke: none !important;
+}
+
+.blocks :global(.blocklyScrollbarHandle) {
+    fill: #77778f;
+    fill-opacity: 0.55;
+}
+
+.blocks :global(.blocklyScrollbarBackground) {
+    fill: #171722;
+    fill-opacity: 0.35;
+}
+
