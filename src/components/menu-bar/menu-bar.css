@@ -27,8 +27,10 @@
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: $menu-bar-standard-font-size;
     font-weight: bold;
-    background-color: #ff6b3d;
-    color: $ui-white;
+    background-color: #171923;
+    color: #f4f4f8;
+    border-bottom: 2px solid #ff8060;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
 }
 
 .main-menu {
@@ -70,7 +72,11 @@
 
 .menu-bar-item.active,
 .menu-bar-item.hoverable:hover {
-    background-color: $ui-black-transparent;
+    background-color: rgba(255, 128, 96, 0.14);
+}
+
+.menu-bar-item.hoverable:hover {
+    color: #ffffff;
 }
 
 .menu-bar-item.growable {
