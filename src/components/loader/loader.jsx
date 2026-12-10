@@ -68,7 +68,7 @@ class LoaderComponent extends React.Component {
     }
 
     changeDirection (direction) {
-        const current = this.game.direction;
+        const current = this.game.nextDirection;
         if (direction.x + current.x === 0 && direction.y + current.y === 0) return;
         this.game.nextDirection = direction;
     }
