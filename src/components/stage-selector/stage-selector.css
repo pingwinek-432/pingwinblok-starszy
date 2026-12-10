@@ -117,3 +117,49 @@ $header-height: calc($stage-menu-height - 2px);
     90% { box-shadow: 0 0 10px #7fff1e; }
     100% { box-shadow: none; }
 }
+
+/* PingwinBlok 3.0 – neon stage card beside sprites */
+:global(.neon-theme) .stage-selector {
+    background: #19192e;
+    color: #f3f0ff;
+    border-color: rgba(0, 229, 255, 0.25);
+    border-radius: 0.75rem 0.75rem 0 0;
+}
+
+:global(.neon-theme) .stage-selector.is-selected {
+    border-color: #00e5ff;
+    box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.16);
+}
+
+:global(.neon-theme) .stage-selector:hover {
+    border-color: #ff4fd8;
+}
+
+:global(.neon-theme) .header {
+    background: #22223b;
+    color: #f3f0ff;
+    border-bottom-color: rgba(0, 229, 255, 0.22);
+}
+
+:global(.neon-theme) .header-title {
+    color: #f3f0ff;
+}
+
+:global(.neon-theme) .stage-selector.is-selected .header {
+    background: #292945;
+}
+
+:global(.neon-theme) .stage-selector.is-selected .header-title {
+    color: #00e5ff;
+}
+
+:global(.neon-theme) .count,
+:global(.neon-theme) .label {
+    color: #c9c4e8;
+}
+
+:global(.neon-theme) .costume-canvas {
+    background: #292945;
+    border-color: rgba(0, 229, 255, 0.25);
+}
+
