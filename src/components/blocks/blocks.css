@@ -185,3 +185,28 @@
     fill: #19192e !important;
 }
 
+/* Neon: readable text fields inside blocks (including custom block definitions) */
+:global(.neon-theme) .blocks :global(.blocklyEditableText > rect),
+:global(.neon-theme) .blocks :global(.blocklyFieldRect) {
+    fill: #292945 !important;
+    stroke: #00e5ff !important;
+    stroke-opacity: 0.45;
+}
+
+:global(.neon-theme) .blocks :global(.blocklyEditableText .blocklyText),
+:global(.neon-theme) .blocks :global(.blocklyText) {
+    fill: #ffffff !important;
+}
+
+:global(.neon-theme) .blocks :global(.blocklyEditableText:hover > rect) {
+    fill: #353554 !important;
+    stroke: #00e5ff !important;
+    stroke-opacity: 1;
+}
+
+:global(.neon-theme) .blocks :global(.blocklyEditableText:focus-within > rect) {
+    fill: #353554 !important;
+    stroke: #ff4fd8 !important;
+    stroke-opacity: 1;
+}
+
