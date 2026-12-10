@@ -87,9 +87,14 @@ class LibraryComponent extends React.Component {
         }
     }
     handleSelect (id) {
+        // Process the selected asset before closing the library. Closing first can
+        // unmount the library tree while its selection callback is being dispatched.
+        const selectedItem = this.getFilteredData()
+            .find(item => this.constructKey(item) === id);
+        if (this.props.onItemSelected) {
+            this.props.onItemSelected(selectedItem);
+        }
         this.handleClose();
-        this.props.onItemSelected(this.getFilteredData()
-            .find(item => this.constructKey(item) === id));
     }
     handleClose () {
         this.props.onRequestClose();
