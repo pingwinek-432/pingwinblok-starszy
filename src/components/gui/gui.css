@@ -320,3 +320,37 @@ $fade-out-distance: 15px;
 :global(.ReactModal__Body--open) {
     overflow: hidden;
 }
+
+/* PingwinBlok 3.0 – Neon color mode */
+:global(.neon-theme) .body-wrapper {
+    background: radial-gradient(ellipse at 20% 0%, #202044 0%, #121222 55%, #10101b 100%);
+}
+
+:global(.neon-theme) .tab {
+    background: #20203b;
+    color: #c9c4ee;
+    border-color: rgba(0, 229, 255, 0.18);
+}
+
+:global(.neon-theme) .tab:hover {
+    background: #2d2d50;
+    color: #ffffff;
+}
+
+:global(.neon-theme) .tab.is-selected {
+    color: #00f5ff;
+    background: #292944;
+    border-color: rgba(0, 245, 255, 0.55);
+    box-shadow: inset 0 2px 0 #00f5ff, 0 0 12px rgba(0, 245, 255, 0.12);
+}
+
+:global(.neon-theme) .extension-button-container {
+    background: #9b42e8;
+    border-color: #c05cff;
+    box-shadow: 0 0 16px rgba(192, 92, 255, 0.28);
+}
+
+:global(.neon-theme) .stage-and-target-wrapper {
+    background: #151526;
+}
+
