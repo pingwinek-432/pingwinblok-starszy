@@ -73,3 +73,54 @@
 .sprite-input {
     width: 8rem;
 }
+
+/* PingwinBlok 3.0 – neon sprite properties */
+:global(.neon-theme) .sprite-info {
+    background: #19192e;
+    color: #f3f0ff;
+    border-top: 1px solid rgba(0, 229, 255, 0.2);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+}
+
+:global(.neon-theme) .label {
+    color: #c9c4e8;
+}
+
+:global(.neon-theme) .sprite-input input,
+:global(.neon-theme) .larger-input input,
+:global(.neon-theme) .group input {
+    background: #292945;
+    color: #ffffff;
+    border: 1px solid rgba(0, 229, 255, 0.32);
+    border-radius: 0.4rem;
+}
+
+:global(.neon-theme) .sprite-input input:focus,
+:global(.neon-theme) .larger-input input:focus,
+:global(.neon-theme) .group input:focus {
+    border-color: #ff4fd8;
+    box-shadow: 0 0 0 2px rgba(255, 79, 216, 0.14);
+    outline: none;
+}
+
+:global(.neon-theme) .icon-wrapper {
+    background: #24243d;
+    border-radius: 0.4rem;
+}
+
+:global(.neon-theme) .icon {
+    filter: brightness(0) invert(1);
+}
+
+:global(.neon-theme) .rotation-select {
+    background: #292945;
+    color: #ffffff;
+    border: 1px solid rgba(0, 229, 255, 0.32);
+    border-radius: 0.4rem;
+}
+
+:global(.neon-theme) .rotation-select:focus {
+    border-color: #ff4fd8;
+    box-shadow: 0 0 0 2px rgba(255, 79, 216, 0.14);
+}
+
