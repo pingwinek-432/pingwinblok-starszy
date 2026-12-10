@@ -168,3 +168,19 @@ $sides: 20rem;
 [dir="rtl"] .help-button {
     padding-left: 0;
 }
+
+/* PingwinBlok 3.0 – library modal header */
+.header {
+    background: #191927;
+    border-bottom: 2px solid #ff8060;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.2);
+}
+
+.header-item {
+    color: #f5f5fb;
+}
+
+.header-item-close {
+    color: #f5f5fb;
+}
+
