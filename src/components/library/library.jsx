@@ -87,14 +87,35 @@ class LibraryComponent extends React.Component {
         }
     }
     handleSelect (id) {
-        // Process the selected asset before closing the library. Closing first can
-        // unmount the library tree while its selection callback is being dispatched.
         const selectedItem = this.getFilteredData()
             .find(item => this.constructKey(item) === id);
-        if (this.props.onItemSelected) {
-            this.props.onItemSelected(selectedItem);
+        if (!selectedItem) {
+            window.alert('Nie udało się znaleźć wybranego duszka w bibliotece.');
+            return;
         }
-        this.handleClose();
+
+        // Keep the library mounted until the VM confirms that the sprite was added.
+        // This also keeps an asset-loading error visible instead of silently closing it.
+        let result;
+        try {
+            result = this.props.onItemSelected ?
+                this.props.onItemSelected(selectedItem) :
+                null;
+        } catch (error) {
+            console.error('PingwinBlok: błąd podczas wybierania zasobu:', error);
+            window.alert('Nie udało się rozpocząć dodawania duszka: ' + error.message);
+            return;
+        }
+
+        if (result && typeof result.then === 'function') {
+            result.then(() => {
+                this.handleClose();
+            }).catch(error => {
+                console.error('PingwinBlok: dodawanie duszka nie powiodło się:', error);
+            });
+        } else {
+            this.handleClose();
+        }
     }
     handleClose () {
         this.props.onRequestClose();
