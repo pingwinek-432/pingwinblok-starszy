@@ -28,6 +28,7 @@ import DeletionRestorer from '../../containers/deletion-restorer.jsx';
 import TurboMode from '../../containers/turbo-mode.jsx';
 import MenuBarHOC from '../../containers/menu-bar-hoc.jsx';
 import SettingsMenu from './settings-menu.jsx';
+import SnakeGame from '../snake-game/snake-game.jsx';
 
 import {openTipsLibrary, openDebugModal} from '../../reducers/modals';
 import {setPlayer} from '../../reducers/mode';
@@ -177,7 +178,10 @@ AboutButton.propTypes = {
 class MenuBar extends React.Component {
     constructor (props) {
         super(props);
+        this.state = {snakeOpen: false};
         bindAll(this, [
+            'handleOpenSnake',
+            'handleCloseSnake',
             'handleClickNew',
             'handleClickRemix',
             'handleClickSave',
@@ -190,6 +194,12 @@ class MenuBar extends React.Component {
             'getSaveToComputerHandler',
             'restoreOptionMessage'
         ]);
+    }
+    handleOpenSnake () {
+        this.setState({snakeOpen: true});
+    }
+    handleCloseSnake () {
+        this.setState({snakeOpen: false});
     }
     componentDidMount () {
         document.addEventListener('keydown', this.handleKeyPress);
@@ -722,6 +732,15 @@ class MenuBar extends React.Component {
                                 <FormattedMessage {...ariaMessages.debug} />
                             </span>
                         </div>
+                        <div
+                            aria-label="Snake"
+                            className={classNames(styles.menuBarItem, styles.noOffset, styles.hoverable)}
+                            onClick={this.handleOpenSnake}
+                            title="Zagraj w Snake"
+                        >
+                            <span className={styles.snakeIcon}>🐍</span>
+                            <span className={styles.debugLabel}>Snake</span>
+                        </div>
                     </div>
                 </div>
 
@@ -856,6 +875,10 @@ class MenuBar extends React.Component {
                 </div>
 
                 {aboutButton}
+                <SnakeGame
+                    isOpen={this.state.snakeOpen}
+                    onClose={this.handleCloseSnake}
+                />
             </Box>
         );
     }
