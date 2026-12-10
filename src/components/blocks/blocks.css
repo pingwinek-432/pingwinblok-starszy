@@ -144,3 +144,31 @@
     fill-opacity: 0.35;
 }
 
+/* Poprawka: właściwe tło i kontrast menu kategorii Scratch */
+.blocks :global(.blocklyToolboxDiv),
+.blocks :global(.scratchCategoryMenu) {
+    background-color: #191927 !important;
+    background: #191927 !important;
+}
+
+.blocks :global(.scratchCategoryMenuItem) {
+    background-color: transparent !important;
+    border-radius: 0.65rem;
+    margin: 0.18rem 0.3rem;
+}
+
+.blocks :global(.scratchCategoryMenuItem:hover) {
+    background-color: rgba(255, 128, 96, 0.12) !important;
+}
+
+.blocks :global(.scratchCategoryMenuItem.is-selected),
+.blocks :global(.scratchCategoryMenuItem[aria-selected="true"]) {
+    background-color: rgba(255, 128, 96, 0.2) !important;
+}
+
+.blocks :global(.scratchCategoryMenuItemLabel) {
+    color: #eeeeF6 !important;
+    opacity: 1 !important;
+    font-weight: 600;
+}
+
