@@ -115,3 +115,12 @@ $fade-out-distance: 100px;
     filter: opacity(20%);
 }
 
+:global(.neon-theme) .wrapper {
+    background: #151526;
+    border-right-color: rgba(0, 229, 255, 0.2);
+}
+
+:global(.neon-theme) .new-buttons {
+    background: linear-gradient(to bottom, rgba(21, 21, 38, 0), #151526 45%);
+}
+
