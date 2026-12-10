@@ -172,3 +172,16 @@
     font-weight: 600;
 }
 
+:global(.neon-theme) .blocks :global(.blocklyMainBackground) {
+    fill: #101020 !important;
+}
+
+:global(.neon-theme) .blocks :global(.blocklyToolboxDiv),
+:global(.neon-theme) .blocks :global(.scratchCategoryMenu) {
+    background: #17172b !important;
+}
+
+:global(.neon-theme) .blocks :global(.blocklyFlyoutBackground) {
+    fill: #19192e !important;
+}
+
