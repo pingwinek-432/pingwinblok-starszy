@@ -262,3 +262,67 @@
     accent-color: #00e5ff;
 }
 
+/* PingwinBlok 3.0 – neon list monitor details */
+:global(.neon-theme) .list-monitor {
+    background: #20203b;
+    border: 1px solid rgba(0, 229, 255, 0.5);
+    border-radius: 0.65rem;
+    overflow: hidden;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.1);
+}
+
+:global(.neon-theme) .list-header {
+    background: #292945;
+    color: #00e5ff;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.35);
+}
+
+:global(.neon-theme) .list-footer {
+    background: #292945;
+    color: #e8e5f5;
+    border-top: 1px solid rgba(0, 229, 255, 0.25);
+}
+
+:global(.neon-theme) .list-row {
+    color: #f3f0ff;
+}
+
+:global(.neon-theme) .list-index {
+    color: #00e5ff;
+}
+
+:global(.neon-theme) .list-value {
+    background: #292945 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(182, 92, 255, 0.45);
+}
+
+:global(.neon-theme) .value-inner {
+    color: #ffffff;
+}
+
+:global(.neon-theme) .list-empty {
+    color: #aaa8c7;
+}
+
+:global(.neon-theme) .input-wrapper {
+    background: #292945;
+}
+
+:global(.neon-theme) .list-input {
+    background: transparent;
+    color: #ffffff !important;
+    caret-color: #00e5ff;
+}
+
+:global(.neon-theme) .remove-button,
+:global(.neon-theme) .add-button,
+:global(.neon-theme) .resize-handle {
+    color: #00e5ff;
+}
+
+:global(.neon-theme) .add-button:hover,
+:global(.neon-theme) .remove-button:hover {
+    color: #ff4fd8;
+}
+
