@@ -303,3 +303,30 @@ $border-radius: 0.25rem;
     color: #ff9a7f;
 }
 
+:global(.neon-theme) .editor-container {
+    background: #19192e;
+    color: #f3f0ff;
+}
+
+:global(.neon-theme) .waveform-container {
+    background: #22223b;
+    border-color: rgba(0, 229, 255, 0.55);
+    box-shadow: 0 0 14px rgba(0, 229, 255, 0.08);
+}
+
+:global(.neon-theme) .button {
+    background: #292945;
+    color: #f3f0ff;
+    border-color: rgba(182, 92, 255, 0.35);
+}
+
+:global(.neon-theme) .button:hover:not(:disabled) {
+    background: #38385a;
+    border-color: #00e5ff;
+}
+
+:global(.neon-theme) .round-button {
+    background: #b65cff;
+    box-shadow: 0 0 12px rgba(182, 92, 255, 0.28);
+}
+
