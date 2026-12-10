@@ -26,10 +26,21 @@ class SpriteLibrary extends React.PureComponent {
         ]);
     }
     handleItemSelect (item) {
+        if (!item) {
+            console.error('PingwinBlok: wybrany duszek nie istnieje w bibliotece.');
+            window.alert('Nie udało się wybrać duszka. Spróbuj ponownie.');
+            return;
+        }
         // Randomize position of library sprite
         randomizeSpritePosition(item);
         this.props.vm.addSprite(JSON.stringify(item)).then(() => {
             this.props.onActivateBlocksTab();
+        }).catch(error => {
+            console.error('PingwinBlok: nie udało się dodać duszka z biblioteki:', error);
+            window.alert(
+                'Nie udało się dodać duszka „' + item.name +
+                '”. Szczegóły błędu są w konsoli przeglądarki (F12).'
+            );
         });
     }
     render () {
