@@ -41,7 +41,7 @@ const messages = defineMessages({
 
 const PromptComponent = props => (
     <Modal
-        className={styles.modalContent}
+        className={classNames(styles.modalContent, {[styles.neonPrompt]: props.theme === 'neon'})}
         contentLabel={props.title}
         onRequestClose={props.onCancel}
     >
@@ -164,7 +164,8 @@ PromptComponent.propTypes = {
     onScopeOptionSelection: PropTypes.func.isRequired,
     showCloudOption: PropTypes.bool.isRequired,
     showVariableOptions: PropTypes.bool.isRequired,
-    title: PropTypes.string.isRequired
+    title: PropTypes.string.isRequired,
+    theme: PropTypes.string
 };
 
 export default PromptComponent;
