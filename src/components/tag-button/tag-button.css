@@ -17,3 +17,23 @@
 .active {
     background: $data-primary;
 }
+
+/* PingwinBlok 3.0 – library category chips */
+.tag-button {
+    background: #303047;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e9e9f2;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.tag-button:hover {
+    background: #3a3a53;
+    border-color: rgba(255, 128, 96, 0.55);
+}
+
+.active {
+    background: #ff8060;
+    border-color: #ff8060;
+    color: #191927;
+}
+
