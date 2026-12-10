@@ -248,3 +248,17 @@
     margin-right: 0.25rem;
     font-size: 1rem;
 }
+
+:global(.neon-theme) .menu-bar {
+    background: #111121;
+    color: #f7f2ff;
+    border-bottom: 2px solid #00e5ff;
+    box-shadow: 0 4px 20px rgba(0, 229, 255, 0.15);
+}
+
+:global(.neon-theme) .menu-bar-item.active,
+:global(.neon-theme) .menu-bar-item.hoverable:hover {
+    background: rgba(0, 229, 255, 0.13);
+    color: #00f5ff;
+}
+
