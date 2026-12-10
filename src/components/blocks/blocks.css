@@ -210,3 +210,42 @@
     stroke-opacity: 1;
 }
 
+/* Neon: Blockly variable creation and rename dialogs */
+:global(.neon-theme) :global(.blocklyWidgetDiv),
+:global(.neon-theme) :global(.blocklyDropDownDiv) {
+    color: #f3f0ff;
+}
+
+:global(.neon-theme) :global(.blocklyWidgetDiv .blocklyMenu),
+:global(.neon-theme) :global(.blocklyDropDownDiv .goog-menu) {
+    background: #20203b !important;
+    border: 1px solid rgba(0, 229, 255, 0.55) !important;
+    border-radius: 0.55rem;
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.14);
+}
+
+:global(.neon-theme) :global(.blocklyWidgetDiv .goog-menuitem),
+:global(.neon-theme) :global(.blocklyDropDownDiv .goog-menuitem) {
+    color: #f3f0ff !important;
+}
+
+:global(.neon-theme) :global(.blocklyWidgetDiv .goog-menuitem-highlight),
+:global(.neon-theme) :global(.blocklyDropDownDiv .goog-menuitem-highlight) {
+    background: rgba(0, 229, 255, 0.16) !important;
+}
+
+:global(.neon-theme) :global(.blocklyWidgetDiv input),
+:global(.neon-theme) :global(.blocklyWidgetDiv textarea) {
+    background: #292945 !important;
+    color: #ffffff !important;
+    border: 1px solid #00e5ff !important;
+    border-radius: 0.4rem;
+    outline: none;
+}
+
+:global(.neon-theme) :global(.blocklyWidgetDiv input:focus),
+:global(.neon-theme) :global(.blocklyWidgetDiv textarea:focus) {
+    border-color: #ff4fd8 !important;
+    box-shadow: 0 0 0 2px rgba(255, 79, 216, 0.18);
+}
+
