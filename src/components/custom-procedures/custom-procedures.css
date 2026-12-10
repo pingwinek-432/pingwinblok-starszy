@@ -104,3 +104,81 @@
 [dir="rtl"] .button-row button + button {
     margin-right: 0.5rem;
 }
+
+/* PingwinBlok 3.0 – dark custom block dialog */
+.body {
+    background: #191927;
+    color: #f3f0ff;
+    border-top: 1px solid rgba(0, 229, 255, 0.18);
+}
+
+.workspace {
+    background: #111121;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.18);
+}
+
+.workspace :global(.blocklySvg) {
+    background-color: #111121 !important;
+}
+
+.workspace :global(.blocklyMainBackground) {
+    fill: #111121 !important;
+    stroke: none !important;
+}
+
+.option-card {
+    background: #25253b;
+    color: #f3f0ff;
+    border: 1px solid rgba(0, 229, 255, 0.22);
+    border-radius: 0.8rem;
+    box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.18);
+}
+
+.option-card:hover {
+    background: #30304b;
+    border: 1px solid #00e5ff;
+    box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.15), 0 0 16px rgba(0, 229, 255, 0.1);
+}
+
+.option-title {
+    color: #ffffff;
+}
+
+.option-description {
+    color: #c9c4e8;
+}
+
+.checkbox-row {
+    color: #e8e5f5;
+}
+
+.checkbox-row input {
+    accent-color: #00e5ff;
+}
+
+.button-row button {
+    background: #292945;
+    color: #f3f0ff;
+    border: 1px solid rgba(0, 229, 255, 0.28);
+    border-radius: 0.55rem;
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.button-row button:hover {
+    background: #373755;
+    border-color: #00e5ff;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.12);
+}
+
+.button-row button.ok-button {
+    background: #a947e8;
+    color: #ffffff;
+    border: 1px solid #c05cff;
+    box-shadow: 0 0 12px rgba(192, 92, 255, 0.2);
+}
+
+.button-row button.ok-button:hover {
+    background: #bd5cff;
+    border-color: #00e5ff;
+}
+
