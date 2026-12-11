@@ -31,9 +31,37 @@ class SpriteLibrary extends React.PureComponent {
             window.alert('Nie udało się wybrać duszka. Spróbuj ponownie.');
             return;
         }
-        // Randomize position of library sprite
-        randomizeSpritePosition(item);
-        return this.props.vm.addSprite(JSON.stringify(item)).then(() => {
+        // Keep the original library entry unchanged.
+        const sprite = JSON.parse(JSON.stringify(item));
+        const sounds = Array.isArray(sprite.sounds) ? sprite.sounds : [];
+        const existingTargetIds = this.props.vm.runtime.targets.map(target => target.id);
+
+        // Add the sprite and its costumes first. Some browsers can leave audio
+        // decoding pending; waiting for every sound here would prevent the
+        // sprite itself from appearing in the editor.
+        sprite.sounds = [];
+        randomizeSpritePosition(sprite);
+
+        return this.props.vm.addSprite(JSON.stringify(sprite)).then(() => {
+            const addedTarget = this.props.vm.runtime.targets.find(target =>
+                !existingTargetIds.includes(target.id) && target.isSprite()
+            );
+
+            if (addedTarget) {
+                // Load sounds independently so a slow audio decoder cannot
+                // block adding the sprite or closing the library.
+                sounds.forEach(sound => {
+                    this.props.vm.addSound(Object.assign({}, sound), addedTarget.id)
+                        .catch(error => {
+                            console.warn(
+                                'PingwinBlok: nie udało się załadować dźwięku „' +
+                                sound.name + '”:',
+                                error
+                            );
+                        });
+                });
+            }
+
             this.props.onActivateBlocksTab();
         }).catch(error => {
             console.error('PingwinBlok: nie udało się dodać duszka z biblioteki:', error);
