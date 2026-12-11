@@ -51,8 +51,9 @@ class SpriteLibrary extends React.PureComponent {
                 // Load sounds independently so a slow audio decoder cannot
                 // block adding the sprite or closing the library.
                 sounds.forEach(sound => {
-                    this.props.vm.addSound(Object.assign({}, sound), addedTarget.id)
-                        .catch(error => {
+                    this.props.vm.addSound(Object.assign({}, sound, {
+                        md5: sound.md5ext
+                    }), addedTarget.id).catch(error => {
                             console.warn(
                                 'PingwinBlok: nie udało się załadować dźwięku „' +
                                 sound.name + '”:',
