@@ -54,12 +54,12 @@ class SpriteLibrary extends React.PureComponent {
                     this.props.vm.addSound(Object.assign({}, sound, {
                         md5: sound.md5ext
                     }), addedTarget.id).catch(error => {
-                            console.warn(
-                                'PingwinBlok: nie udało się załadować dźwięku „' +
-                                sound.name + '”:',
-                                error
-                            );
-                        });
+                        console.warn(
+                            'PingwinBlok: nie udało się załadować dźwięku „' +
+                            sound.name + '”:',
+                            error
+                        );
+                    });
                 });
             }
 
